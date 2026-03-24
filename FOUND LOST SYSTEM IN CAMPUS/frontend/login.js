@@ -1,0 +1,22 @@
+const API = "http://127.0.0.1:5000/api/login";
+
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const res = await fetch(API, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ email, password })
+  });
+
+  const data = await res.json();
+
+  if (res.status === 200) {
+    localStorage.setItem("user", email);
+    alert("Login success");
+    window.location.href = "index.html";
+  } else {
+    alert(data.error);
+  }
+}

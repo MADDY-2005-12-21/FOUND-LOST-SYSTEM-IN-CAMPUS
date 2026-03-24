@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if (!localStorage.getItem("user")) {
+  window.location.href = "login.html";
+}
+</script>
+
+<h1>MISRIMAL NAVAJE MUNOTH JAIN ENGINEERING COLLEGE</h1>
+<h3>Lost & Found System</h3>
+
+<button onclick="logout()">Logout</button>
+
+<div>
+  <input id="title" placeholder="Item name">
+  <input id="desc" placeholder="Description">
+  <input id="location" placeholder="Location">
+  <input type="file" id="image">
+
+  <select id="type">
+    <option value="lost">Lost</option>
+    <option value="found">Found</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="addItem()">Add Item</button>
+
+  <a href="view.html">
+    <button>View Items</button>
+  </a>
+</div>
+
+<div id="items"></div>
+
+<script src="app.js"></script>
+
+<script>
+function logout() {
+  localStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
